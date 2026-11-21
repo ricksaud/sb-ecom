@@ -22,15 +22,13 @@ public class CategoryController {
     }
 
 
-    @GetMapping("/echo")
-    public ResponseEntity<String> echoMessage(@RequestParam(name = "message") String message){
-        return new ResponseEntity<>("Echoed message: " + message, HttpStatus.OK);
-    }
 
     @GetMapping("/public/categories")
-    public ResponseEntity<CategoryResponse> getAllCategories() {
+    public ResponseEntity<CategoryResponse> getAllCategories(
+            @RequestParam(name = "pageNumber") Integer pageNumber,
+            @RequestParam(name = "pageSize") Integer pageSize) {
         CategoryResponse categoryResponse =
-                categoryService.getAllCategories();
+                categoryService.getAllCategories(pageNumber,pageSize);
 
         return new ResponseEntity<>(categoryResponse, HttpStatus.OK);
     }

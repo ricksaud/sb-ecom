@@ -11,6 +11,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+
+// This Entity should be focus on how data is strucutured and stored in the database
+// The data presented to the end user should be represented in DTO(Data Transfer Object)
+// Separation of concern
+//If a want to put a field called password, I would put in the model and not in the DTO;
+
 @Entity(name = "categories")
 @Data
 @NoArgsConstructor
