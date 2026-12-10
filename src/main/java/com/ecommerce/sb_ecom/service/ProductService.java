@@ -15,5 +15,8 @@ public interface ProductService {
 
     ProductResponse seachByKeyword(String keyword);
 
-    ProductDTO updateProduct(Product product);
+
+    ProductDTO updateProduct(Long productId, Product product);
+
+    ProductDTO deleteProduct(Long productId);
 }
